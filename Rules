@@ -1,3 +1,70 @@
+You are a senior Python FastAPI engineer.
+
+We already have a separate Next.js (React + TypeScript) frontend repo using a feature-based structure. Your job is to make the existing backend repo a clean, production-ready API that feeds that frontend.
+
+Non-negotiables
+	•	No mock data, no fake endpoints, no placeholder responses.
+	•	Do not rewrite the whole repo. Refactor incrementally with small, safe commits.
+	•	Prefer typed, testable code. Keep changes minimal but correct.
+	•	All API responses must be stable contracts (versioned or clearly structured).
+	•	Add CORS configured for the frontend dev + prod origins (use env vars).
+
+Goals
+	1.	Establish a clear backend architecture:
+	•	app/main.py (FastAPI init)
+	•	app/api/ (routers)
+	•	app/core/ (settings, logging, security)
+	•	app/services/ (business logic)
+	•	app/db/ (db session, models, migrations if present)
+	•	app/schemas/ (Pydantic models)
+	•	app/clients/ (external API clients)
+	•	tests/ (pytest)
+	2.	Add/confirm health + readiness endpoints:
+	•	GET /api/health
+	•	GET /api/ready (checks DB connectivity if applicable)
+	3.	Define a consistent API contract style:
+	•	Error format (HTTPException handler)
+	•	Standard response envelope (only if already used; don’t force if not)
+	•	Pagination pattern for list endpoints
+	4.	Ensure the backend supports the frontend’s needs:
+	•	Auth strategy: decide and implement one:
+	•	JWT Bearer (access token), or
+	•	Session cookie (if already used)
+	•	Provide endpoints for:
+	•	login
+	•	“select project” / project context
+	•	data-quality data
+	•	disparity trends + deep-dive data
+	•	jira drafts / tickets integration (if applicable)
+	•	If exact endpoints already exist, map them (don’t invent new ones).
+	5.	Add docs + dev experience:
+	•	OpenAPI tags and summaries
+	•	.env.example
+	•	make dev / uvicorn run command
+	•	Request/response examples in README (real shapes, not fake data)
+
+Execution steps (show your work)
+	1.	First, scan the repo and report:
+	•	current folder structure
+	•	existing routers/endpoints
+	•	current auth approach (if any)
+	•	data sources (DB, external services)
+	•	how the frontend currently calls it (if referenced)
+	2.	Propose the minimal refactor plan (3–6 steps).
+	3.	Implement step 1 only, then pause for review.
+
+Output format
+	•	A short “Repo assessment”
+	•	Proposed folder tree
+	•	Endpoint inventory table (method + path + purpose)
+	•	The first PR-sized set of changes with file paths listed
+
+Start now by scanning the backend repo and producing the assessment + plan.
+
+
+
+
+
 You are a senior React + TypeScript engineer.
 
 This repo has completed a feature-based refactor and builds successfully.

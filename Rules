@@ -1,3 +1,59 @@
+Disparity is already migrated — do NOT redo it.
+
+Proceed with the next feature: auth.
+
+Auth migration rules
+	1.	Create:
+
+src/features/auth/
+  pages/
+    LoginPage.tsx
+    SelectProjectPage.tsx
+  components/
+  hooks/
+  index.ts
+
+	2.	AuthContext stays in src/shared/auth/
+
+	•	Do NOT move AuthContext, provider, or auth state out of shared/
+	•	features/auth owns UI only (login + select-project pages)
+
+	3.	Routes remain thin shells
+
+	•	app/login/page.tsx → re-export from features/auth/pages/LoginPage
+	•	app/select-project/page.tsx → re-export from features/auth/pages/SelectProjectPage
+	•	No logic in app/
+
+	4.	Import rules (enforce strictly)
+
+	•	features/auth/* may import only from shared/* or within features/auth/*
+	•	shared/* must never import from features/*
+	•	No feature-to-feature imports
+
+	5.	No mock data
+
+	•	No MSW
+	•	No fake auth responses
+	•	Use real auth flow or loading/error states only
+
+After auth is complete
+
+Proceed in this exact order:
+	1.	home → src/features/home/pages/HomePage.tsx
+	2.	cleanup phase
+	•	Remove old directories (src/context/, old auth/login components, old home files, etc.)
+	•	Remove any remaining bridge re-exports
+	•	Verify no stale imports remain
+
+Definition of done (auth)
+	•	Login + select-project routes render via feature pages
+	•	AuthContext still comes from shared/auth
+	•	No mock data
+	•	No feature-to-feature imports
+	•	Show final folder tree + updated app/*/page.tsx shells
+
+Start now with auth.
+
 
 
 

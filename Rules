@@ -1,3 +1,51 @@
+Continue the React refactor.
+
+Non-negotiable
+	•	No mock data. Do not add or rely on MSW, fixtures, hardcoded arrays, fake API responses, or placeholder datasets.
+	•	If something currently uses MSW/mocks, remove it and call the real API. If the real API isn’t available yet, the UI should show an empty/loading/error state (not fake content).
+
+What to do next
+	1.	Proceed with the next feature: disparity
+	•	Create src/features/disparity/ as a single feature that owns both routes:
+	•	pages/TrendsPage.tsx
+	•	pages/DeepDivePage.tsx
+	•	Move all disparity-specific components/hooks/types into this feature.
+	•	Use subfolders inside the feature only if needed (e.g., components/filters, components/charts, components/deep-dive).
+	2.	Routes remain thin shells
+	•	Keep app/disparity-trends/page.tsx and app/deep-dive/page.tsx as thin re-exports from src/features/disparity/pages/*.
+	•	No logic in app/ besides routing.
+	3.	Shared rules (enforce)
+	•	src/shared/ stays domain-agnostic.
+	•	shared/ must never import from features/.
+	•	Features may import from shared/ and within themselves only.
+	•	Shared components are presentational only (no API calls, no feature logic).
+	4.	Kill bridge re-exports as you migrate
+	•	Do not keep long-term “bridge” index.ts re-exports from old paths.
+	•	For any disparity files you touch, update imports to the new feature path directly.
+	5.	UI components migration
+	•	If you encounter src/components/ui/*:
+	•	Generic presentational → src/shared/components/ui/*
+	•	Feature-specific → keep inside the owning feature (e.g., disparity)
+	•	Do not move everything blindly—only what’s clearly generic.
+	6.	Continue after disparity
+After disparity compiles and routes work:
+	•	Migrate jira feature
+	•	Migrate auth pages
+	•	Migrate home
+	•	Then cleanup/remove old directories
+
+Definition of done for this step
+	•	disparity feature compiles and routes render
+	•	No feature-to-feature imports
+	•	No mock data/MSW usage
+	•	Imports updated to new locations (minimize bridge files)
+
+Start now with disparity. Show me the final folder tree for src/features/disparity and the updated app/*/page.tsx thin shells when complete.
+
+
+
+
+
 You are a senior Python + FastAPI engineer. This backend repo already exists. Your job is to review the current codebase, then refactor and extend it so it cleanly feeds a React + TypeScript (Next.js App Router) frontend that is organized by features (data-quality, disparity, jira, auth, home).
 
 Non-negotiables

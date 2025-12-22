@@ -1,3 +1,97 @@
+You are a senior React + TypeScript engineer.
+
+The feature-based refactor is complete and passing.
+This task is final cleanup + architectural lock-in only.
+Do not re-architect or migrate features again.
+
+⸻
+
+NON-NEGOTIABLE RULES
+	•	No mock data
+	•	No MSW
+	•	No placeholder APIs
+	•	Do not introduce new bridge / re-export files
+	•	Do not move logic between features
+	•	Do not change behavior
+	•	Delete unused code instead of preserving it
+
+⸻
+
+GOAL
+
+Finish the refactor by removing all remaining legacy folders, leaving only:
+	•	app/ → routing only (thin shells)
+	•	features/ → domain logic + UI
+	•	shared/ → domain-agnostic infrastructure only
+
+⸻
+
+CLEANUP TASKS (EXECUTE IN ORDER)
+
+1️⃣ Eliminate legacy root folders
+
+If unused, delete entirely:
+	•	src/components/
+	•	src/hooks/
+	•	src/services/
+	•	src/types/
+	•	src/utils/
+
+No partial deletes — remove the full folder if unused.
+
+⸻
+
+2️⃣ Finalize shared UI ownership
+	•	Move any remaining real components from:
+	•	src/components/layout/*
+	•	src/components/ui/*
+	•	Into:
+	•	src/shared/components/layout/*
+	•	src/shared/components/ui/*
+
+Update imports to reference @/shared/components/* directly.
+
+Then delete src/components/ completely.
+
+⸻
+
+3️⃣ Middleware decision
+	•	Keep middleware.ts only if it enforces auth / routing rules
+	•	Delete it if unused or trivial
+
+⸻
+
+4️⃣ Import verification (strict)
+	•	features/* may import only from:
+	•	itself
+	•	shared/*
+	•	shared/* must never import from features/*
+	•	app/* must contain only single-line re-exports
+
+⸻
+
+5️⃣ Validation
+	•	TypeScript passes
+	•	App builds
+	•	No imports reference deleted paths
+
+⸻
+
+FINAL OUTPUT REQUIRED
+
+When done, show:
+	1.	Final src/ folder tree
+	2.	Confirmation no legacy folders remain
+	3.	Confirmation build passes
+	4.	Short architecture summary (1–2 paragraphs)
+
+Proceed now.
+
+
+
+
+
+
 Proceed with the cleanup phase.
 
 Cleanup rules (strict)

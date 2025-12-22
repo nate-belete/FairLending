@@ -1,5 +1,67 @@
 You are a senior React + TypeScript engineer.
 
+This repo has completed a feature-based refactor and builds successfully.
+Your task is to preserve and enforce the architecture, not to redesign it.
+
+⸻
+
+Architecture Rules (Non-Negotiable)
+	•	No mock data
+	•	No MSW
+	•	No placeholder APIs
+	•	No feature-to-feature imports
+	•	No shared → feature imports
+	•	Do not add bridge or re-export files
+
+⸻
+
+Folder Responsibilities
+	•	app/
+	•	Routing only
+	•	Thin route shells (single-line re-exports)
+	•	No business logic
+	•	features/
+	•	All domain logic + UI
+	•	Each feature owns its pages, components, hooks, types, api
+	•	Features may import only from themselves or shared/
+	•	shared/
+	•	Domain-agnostic infrastructure only
+	•	Auth context, UI primitives, API helpers, config, utilities
+	•	Must never import from features/
+	•	styles/
+	•	Global design tokens only
+
+⸻
+
+Enforcement Expectations
+	•	Delete unused code instead of preserving it
+	•	New features must follow the same structure
+	•	Do not reintroduce legacy root folders (components/, hooks/, etc.)
+	•	Prefer clarity and ownership over abstraction
+
+⸻
+
+Definition of Done
+	•	TypeScript passes
+	•	Build passes
+	•	No architectural boundary violations
+	•	Folder structure remains stable
+
+⸻
+
+Guiding principle:
+
+Code that changes together lives together.
+
+
+
+
+
+
+
+
+You are a senior React + TypeScript engineer.
+
 The feature-based refactor is complete and passing.
 This task is final cleanup + architectural lock-in only.
 Do not re-architect or migrate features again.

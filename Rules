@@ -1,3 +1,62 @@
+Proceed with the next feature: jira using the same rules.
+
+Non-negotiable
+	•	No mock data (no fixtures, no fake arrays, no MSW, no placeholder responses). If backend isn’t ready, show empty/loading/error states only.
+
+JIRA migration requirements
+src/features/jira/
+  pages/JiraTicketsPage.tsx
+  components/...
+  hooks/...
+  api/...
+  types.ts
+  index.ts
+
+
+2.	Keep routes as thin shells only:
+
+	•	app/jira-tickets/page.tsx must be a single re-export from src/features/jira/pages/JiraTicketsPage
+
+	3.	Cross-feature rule enforcement
+
+	•	features/jira/* may import only from shared/* or within features/jira/*
+	•	shared/* must never import from features/*
+	•	Other features must NOT import from features/jira/*
+	•	If other features need “create draft” capability, it must stay in shared (we already have shared/jiraDrafts/*)
+
+	4.	Use shared capability
+
+	•	Keep anything reusable for draft creation in:
+src/shared/jiraDrafts/
+
+Ensure the interface is domain-agnostic (e.g., accepts { sourceType, sourceId, title, description, metadata }).
+
+	5.	UI component audit while migrating
+
+	•	Generic/presentational UI → src/shared/components/ui/*
+	•	JIRA-specific UI (kanban, ticket modal, ticket detail panels) → src/features/jira/components/*
+
+	6.	Cleanup after JIRA migration
+
+	•	Remove old directories related to JIRA after imports are updated and app compiles.
+	•	No bridge re-export files unless absolutely required; prefer updating imports directly.
+
+Definition of done
+	•	JIRA page renders via the new feature path
+	•	No feature-to-feature imports
+	•	No mock data/MSW usage
+	•	Folder tree + updated app/jira-tickets/page.tsx thin shell shown at the end
+
+Start now with jira.
+
+
+
+
+
+
+
+
+
 Continue the React refactor.
 
 Non-negotiable

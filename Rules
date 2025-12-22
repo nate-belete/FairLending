@@ -1,3 +1,87 @@
+Context:
+You are continuing work on an existing FastAPI backend that has already been incrementally hardened.
+
+This backend now has:
+- All routes under /api/*
+- Liveness and readiness probes (/api/health, /api/ready)
+- Pydantic Settings–based configuration with env vars
+- .env.example documented
+- Makefile for developer commands
+- pytest setup with passing tests
+- Clean README
+- No breaking API changes
+- Verified alignment with a feature-based Next.js frontend
+
+IMPORTANT:
+Do NOT re-grade, re-summarize, or restate what is already complete.
+Do NOT propose large rewrites or architecture changes.
+
+Your job now is to operate as a senior backend engineer moving this repo from
+“production-ready” → “production-hardened”.
+
+---
+
+## Focus Areas (in order of priority)
+
+1. **API Contract Consistency**
+   - Ensure response envelopes are consistent across endpoints
+   - Verify pagination patterns (or explicitly document where pagination is intentionally absent)
+   - Confirm error response shapes are standardized
+
+2. **Observability & Ops Readiness**
+   - Logging structure (request IDs, error context)
+   - Readiness probe robustness (external dependency checks)
+   - OpenAPI tags and descriptions for frontend clarity
+
+3. **Security & Safety**
+   - Input validation gaps
+   - CORS correctness (no wildcards in prod paths)
+   - Secrets handling (no accidental defaults)
+   - Explicit auth expectations per route (even if auth is upstream)
+
+4. **Test Coverage Expansion**
+   - Identify highest-risk untested routes
+   - Prefer integration-style tests over unit tests
+   - Do NOT chase coverage numbers—target business-critical paths
+
+5. **Frontend–Backend Contract Alignment**
+   - Verify route naming matches frontend feature expectations
+   - Confirm no hidden coupling or undocumented assumptions
+   - Call out any “frontend is compensating for backend gaps”
+
+---
+
+## What To Deliver (Strict)
+
+A) **Delta Findings Only**
+- What is still missing or weak
+- Why it matters
+- Where (exact files)
+
+B) **Next 3 Small PRs**
+For each PR:
+- Title
+- Goal
+- Files to change
+- Acceptance criteria
+
+C) **Explicit Non-Goals**
+- List what should NOT be touched next and why
+
+---
+
+Guiding Principle:
+“Stability > cleverness. Incremental > invasive.”
+
+Proceed with this continuation mindset.
+
+
+
+
+
+
+
+
 You are a senior engineer doing a repo grading + production readiness review.
 
 REPO CONTEXT

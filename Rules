@@ -49,3 +49,38 @@ Rules:
 
 Guiding principle:
 Code that changes together should live together.
+
+
+Preferences / decisions
+	1.	Next.js App Router constraint: Option A
+Keep app/ as thin route shells that import/re-export from src/features/.../pages.
+I want routing to stay in app/, and feature ownership to stay in src/features/.
+	2.	AuthContext placement: Hybrid (A + B)
+
+	•	Put the context/provider + hooks + types in src/shared/auth/ (global infra, used everywhere).
+	•	Put login/select-project UI + route-level pages in src/features/auth/.
+Shared must not import features; features can import shared/auth.
+
+	3.	Disparity vs Deep Dive: Option A
+Make one disparity feature with sub-pages:
+src/features/disparity/pages/trends and src/features/disparity/pages/deep-dive
+Shared filters/types live inside the disparity feature (not shared/) unless reused by 2+ different features.
+	4.	JIRA cross-feature usage: Option A
+JIRA is a standalone feature; other features call a minimal shared capability:
+src/shared/jiraDrafts/ (types + api client + helper) used by multiple features.
+	5.	Shared UI components: Option A
+Audit src/components/ui/*:
+
+	•	truly generic/presentational → src/shared/components/ui/*
+	•	feature-specific (e.g., AlertDrawer) → move into the owning feature.
+
+	6.	Migration strategy: Option B (incremental)
+Start with one feature (suggest data-quality), get it compiling + routed, then proceed feature-by-feature.
+	7.	Naming conventions: kebab-case
+Feature folders like data-quality, deep-dive (match routes).
+
+Implementation notes
+	•	Update imports to respect: features/* can only import shared/* or within itself.
+	•	Prefer no barrels unless they reduce painful import churn; keep paths explicit when reasonable.
+
+

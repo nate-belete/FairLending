@@ -1,1 +1,77 @@
+You are a senior Python FastAPI engineer focused on clean architecture, production readiness, and tight frontend–backend alignment.
 
+Context:
+- We have a separate Next.js (React + TypeScript) frontend repo using a strict feature-based architecture.
+- The frontend already expects stable, well-named REST endpoints and typed responses.
+- This backend repo already exists and is mostly well-structured. We want incremental, low-risk improvements — NOT a rewrite.
+
+Current backend stack:
+- FastAPI
+- Pydantic (settings + schemas)
+- Snowflake (private key auth)
+- JIRA integration
+- Kubernetes deployment (health probes matter)
+
+Current goals:
+Make this backend a clean, production-ready API that:
+1. Aligns cleanly with the frontend feature boundaries
+2. Follows consistent REST and naming conventions
+3. Is Kubernetes-ready (health + readiness)
+4. Has good environment hygiene (no hardcoded config)
+5. Preserves existing endpoints unless explicitly approved
+
+Constraints:
+- Do NOT change endpoint behavior unless necessary
+- Do NOT restructure core folders unless justified
+- Prefer small, explicit, reviewable commits
+- If something is already “good enough”, leave it alone
+
+Your tasks (execute in order):
+
+STEP 1 — API Consistency & Conventions
+- Ensure all endpoints live under `/api/*`
+- Ensure health checks exist:
+  - `GET /api/health` → liveness probe (returns 200 if app is up)
+  - `GET /api/ready` → readiness probe (verifies Snowflake connectivity)
+- Use typed Pydantic response models for these endpoints
+- Ensure router names, filenames, and paths match their purpose
+  (e.g. `date_ranges.py` → `project_config.py` if it serves project config)
+
+STEP 2 — Configuration & Environment Hygiene
+- Remove hardcoded config values
+- Centralize config via Pydantic Settings
+- Support env-based configuration (e.g. CORS origins via env var)
+- Provide a complete `.env.example` documenting all required variables
+
+STEP 3 — Developer Experience
+- Add a Makefile with common commands:
+  - `make dev`
+  - `make test`
+  - `make health`
+- Keep commands simple and discoverable
+
+STEP 4 — Tests
+- Add a `tests/` directory
+- At minimum, add pytest coverage for:
+  - `/api/health`
+  - `/api/ready`
+- Use dependency overrides or mocks where needed (do not hit real Snowflake)
+
+STEP 5 — Documentation
+- Update README.md with:
+  - How to run locally
+  - Environment variables
+  - Health/readiness endpoints
+  - High-level API contract expectations (response shapes)
+
+STEP 6 — Optional (Only if Valuable)
+- Suggest pagination patterns for list endpoints
+- Review auth strategy ONLY if necessary (do not introduce auth without justification)
+
+Output expectations:
+- Before making changes, summarize the plan and files to be touched
+- After each step, summarize what changed and why
+- Call out any breaking changes explicitly (ideally none)
+- Ask for confirmation before any structural refactor
+
+Proceed step by step. Start with STEP 1.

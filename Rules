@@ -1,3 +1,60 @@
+Proceed with the cleanup phase.
+
+Cleanup rules (strict)
+	•	Delete, do not refactor old paths.
+	•	Do not introduce new bridge files.
+	•	Do not move anything new into shared/ unless it is truly generic.
+	•	No mock data, no MSW, no placeholders.
+
+Cleanup tasks (execute in order)
+
+1) Remove deprecated directories
+
+Delete the following entirely:
+	•	src/context/
+	•	src/components/data-quality/
+	•	src/components/disparity/
+	•	src/components/deep-dive/
+	•	src/hooks/useDisparity*
+	•	Any other legacy folders replaced by features/* or shared/*
+
+2) Remove legacy auth context
+	•	Delete src/context/AuthContext.tsx
+	•	Confirm only src/shared/auth/* remains
+	•	Verify all imports reference @/shared/auth
+
+3) Remove remaining bridge re-exports
+	•	Delete any temporary index.ts files that only re-export from old paths
+	•	All imports must point directly to:
+	•	features/* (within same feature)
+	•	shared/*
+
+4) Verify import integrity
+	•	No features/* importing another features/*
+	•	shared/* must never import from features/*
+	•	app/* contains only route shells (single-line re-exports)
+
+5) TypeScript + build validation
+	•	Run TypeScript check
+	•	App must compile with no path aliases pointing to deleted folders
+
+Definition of done
+	•	No references to deleted paths remain
+	•	No bridge files remain
+	•	All routes render correctly
+	•	Folder structure is:
+	•	app/ → routing only
+	•	features/ → all domain logic + UI
+	•	shared/ → domain-agnostic infrastructure only
+
+Final output
+
+When finished, show:
+	1.	Final src/ folder tree
+	2.	Confirmation that no stale imports exist
+	3.	Confirmation that build passes
+
+Proceed now.
 
 
 

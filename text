@@ -1,13 +1,60 @@
 features/
-└── issue-management/
-    ├── api/              → Feature-owned API wrappers, query keys, DTO mapping
-    ├── components/       → UI pieces only used by this feature (feature-specific)
-    ├── hooks/            → Feature logic hooks (permissions, derived state, orchestration)
-    ├── pages/            → Feature screens (if you keep pages inside features)
-    ├── routes/           → Feature route definitions (mounted by app router)
-    ├── state/            → Feature state (slice/store, selectors, actions)
-    ├── types/            → Feature contracts (models, DTOs, enums)
-    ├── utils/            → Feature-only pure helpers (formatters, mappers)
-    ├── constants/        → Feature constants (labels, status maps, limits)
-    ├── __tests__/        → Feature tests (or colocate next to files)
-    └── index.ts          → Public exports for clean imports
+  disparity/
+    components/
+      AlertCard.tsx
+      TrendChart.tsx
+  data-quality/ (or issues/)
+    components/
+      IssueDetailPanel.tsx
+      sections/
+
+
+features/<feature>/routes.ts
+config/routes.ts  // composes them
+
+assets/
+  icons/
+  images/
+  fonts/
+
+
+
+components/
+  providers/
+    AppProviders.tsx
+
+
+
+src/
+├── App.tsx
+├── AppProviders.tsx
+├── main.tsx (or index.tsx)
+├── index.css
+├── assets/
+├── components/
+│   ├── layout/
+│   └── ui/
+├── config/
+│   ├── api.ts
+│   ├── auth.ts
+│   ├── env.ts
+│   └── routes.ts
+├── features/
+│   ├── disparity/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── types/
+│   └── data-quality/
+│       ├── components/
+│       ├── hooks/
+│       └── types/
+├── hooks/
+├── pages/
+├── services/
+│   ├── api/client.ts
+│   └── telemetry/
+├── styles/
+├── testUtils/
+├── types/
+└── utils/
+

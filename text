@@ -1,15 +1,13 @@
-src/
-├── App.tsx        → Application shell; mounts routes, layouts, and global providers (no business logic)
-├── assets/        → Static, non-code resources (images, icons, fonts, brand assets)
-├── components/    → Reusable, presentation-only UI primitives (buttons, modals, tables)
-├── config/        → Centralized app configuration (env flags, routes, feature toggles)
-├── features/      → Business-domain vertical slices (UI + state + hooks + API per feature)
-├── hooks/         → Cross-cutting reusable React hooks (feature-agnostic only)
-├── index.css      → Global CSS baseline (resets, typography, root styles)
-├── main.tsx       → Application bootstrap and ReactDOM mount point
-├── pages/         → Route-level screen composition (thin, URL-driven components)
-├── services/      → External integrations and side effects (APIs, auth, telemetry)
-├── store/         → Global state setup and orchestration (Redux/Zustand root config)
-├── styles/        → Global theming and design tokens (colors, spacing, themes)
-├── types/         → Shared TypeScript contracts (interfaces, enums, API shapes)
-└── utils/         → Pure helper functions (formatting, transforms, calculations)
+features/
+└── issue-management/
+    ├── api/              → Feature-owned API wrappers, query keys, DTO mapping
+    ├── components/       → UI pieces only used by this feature (feature-specific)
+    ├── hooks/            → Feature logic hooks (permissions, derived state, orchestration)
+    ├── pages/            → Feature screens (if you keep pages inside features)
+    ├── routes/           → Feature route definitions (mounted by app router)
+    ├── state/            → Feature state (slice/store, selectors, actions)
+    ├── types/            → Feature contracts (models, DTOs, enums)
+    ├── utils/            → Feature-only pure helpers (formatters, mappers)
+    ├── constants/        → Feature constants (labels, status maps, limits)
+    ├── __tests__/        → Feature tests (or colocate next to files)
+    └── index.ts          → Public exports for clean imports

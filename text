@@ -1,1 +1,42 @@
-Decisions: Feature-owned endpoints; services contains only shared integrations (api client + telemetry) with Next-required shims kept in place; keep Home as a feature; keep Next app conventions in app/; keep features simple (single types.ts etc.) until they grow; keep StyleX tokens in styles/; use only @/* alias; move shared disparity domain types to src/types/disparity.ts.
+service/
+  main.py
+  config.py
+
+  api/
+    router.py                 # include_router(...) only
+    v1/
+      router.py               # versioned aggregator
+      features/
+        data_quality/
+          routes.py
+          schemas.py
+          service.py
+          queries/
+            *.sql
+        disparity/
+          routes.py
+          schemas.py
+          service.py
+          queries/
+            *.sql
+        projects/
+          routes.py
+          schemas.py
+          service.py
+          queries/
+            *.sql
+        jira/
+          routes.py
+          schemas.py
+          service.py
+          queries/
+            *.sql
+
+  core/                        # cross-cutting: logging, middleware, errors
+  infra/
+    snowflake/
+      connection.py
+      repository.py
+  shared/
+    schemas/                   # truly shared contracts only
+    utils/
